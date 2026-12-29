@@ -56,3 +56,9 @@ Project notes are in `docs/`.
 - Car model "Car Concept" by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, licensed
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (from a CC0 model by Unity Fan), modified.
 - Textures, HDRIs and rock models: [Poly Haven](https://polyhaven.com/) (CC0).
+
+## License
+
+The game's own code is released under the [MIT License](LICENSE).
+The third-party art listed under Credits keeps its own licence (CC BY 4.0 for the car, CC0 for the Poly Haven files),
+so the MIT licence does not cover it.
