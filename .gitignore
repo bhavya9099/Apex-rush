@@ -1,0 +1,11 @@
+node_modules/
+# Rebuilt from src/ with `npm run build`
+dist/
+# Upload packages for itch.io and CrazyGames, rebuilt from dist/
+itch/
+crazygames/
+# Old source snapshots and large demo video
+_backup-*.tgz
+media/*.mp4
+.oldbuild/
+.playwright-mcp/

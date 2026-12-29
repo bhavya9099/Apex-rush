@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Apex Rush</title>
+<link rel="icon" href="data:,">
+<!--STYLE-->
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="menu" hidden>
+  <header><div class="logo">APEX<span>RUSH</span></div><p><span id="map-name">Sunset Coast</span> · <span id="career-line">Career</span></p></header>
+  <div class="panel">
+    <div class="car-card">
+      <b>APEX 01<small>Supercar</small></b>
+      <span><i id="stat-top">0</i> km/h<small>Top speed</small><u style="--fill:.84"></u></span>
+      <span><i id="stat-sprint">0</i> s<small>0–100</small><u style="--fill:.92"></u></span>
+      <span><i id="stat-nitro">0</i> s<small>Nitro</small><u style="--fill:.66"></u></span>
+    </div>
+    <div class="picks">
+      <div id="maps" role="group" aria-label="Map for the free drive"></div>
+      <div id="paints" role="group" aria-label="Paint colour"></div>
+    </div>
+    <div class="starts"><button id="race" class="big">RACE</button><button id="drive">Free drive</button></div>
+    <p class="keys">W A S D / arrows drive · Space drift · Shift nitro · C camera · R reset · M sound · P pause</p>
+    <p class="credits">Car model “Car Concept” by Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, CC BY 4.0 (from a CC0 model by Unity Fan), modified · Scenery art: Poly Haven (CC0)</p>
+  </div>
+</div>
+
+<div id="hud" hidden>
+  <div id="corner">
+    <div id="timing" class="glass"><b id="lap">LAP 1</b><span id="laptime">--:--.--</span><small id="best">BEST --:--.--</small></div>
+    <div id="position" class="glass" hidden><small>POS</small><b id="place">1</b><i id="field">/6</i></div>
+  </div>
+  <div id="lights" hidden><i></i><i></i><i></i></div>
+  <div id="banner" role="status" hidden></div>
+  <div id="style" class="glass" hidden><small>STYLE</small><b id="style-points">0</b></div>
+  <div id="drifting" hidden><small>DRIFT</small><b id="drift-points">0</b></div>
+  <div id="pops" aria-hidden="true"></div>
+  <canvas id="map"></canvas>
+  <canvas id="gauge"></canvas>
+  <button id="wrong" hidden>WRONG WAY · <span class="keyboard">press R</span><span class="finger">tap to turn round</span></button>
+  <button id="pausebtn" aria-label="Pause">❚❚</button>
+  <div id="pad">
+    <div class="steer">
+      <button data-control="left" aria-label="Steer left">◀</button>
+      <button data-control="right" aria-label="Steer right">▶</button>
+    </div>
+    <div class="pedals">
+      <button data-control="handbrake">DRIFT</button>
+      <button data-control="nitro" class="nitro">NITRO</button>
+      <button data-control="brake">BRAKE</button>
+      <button data-control="throttle" class="gas">GAS</button>
+    </div>
+  </div>
+</div>
+
+<div id="levels" class="screen" hidden>
+  <header><h2>SELECT RACE</h2><span id="star-total"></span></header>
+  <p id="key"><span class="on-coast">Coast</span><span class="on-rain">Rain</span><span class="on-snow">Snow</span><span>🚙 traffic</span><span>⏱ time limit</span><span>💥 crash limit</span><span>🚫 no nitro</span></p>
+  <div id="grid"></div>
+  <footer><p id="brief"></p><button id="levels-back">Back</button><button id="start" class="big">START</button></footer>
+</div>
+
+<div id="results" class="screen" hidden>
+  <canvas id="confetti"></canvas>
+  <div class="sheet">
+    <div class="logo" id="result-title"></div>
+    <div id="result-stars"><i>★</i><i>★</i><i>★</i></div>
+    <p id="result-line"></p>
+    <dl id="result-stats">
+      <div><dt>Style points</dt><dd id="r-style">0</dd></div>
+      <div><dt>Top km/h</dt><dd id="r-top">0</dd></div>
+      <div><dt>Overtakes</dt><dd id="r-over">0</dd></div>
+      <div><dt>Near misses</dt><dd id="r-near">0</dd></div>
+      <div><dt>Drifts</dt><dd id="r-drift">0</dd></div>
+    </dl>
+    <button id="next" class="big">NEXT RACE</button>
+    <div class="row"><button id="retry">Race again</button><button id="to-levels">All races</button></div>
+  </div>
+</div>
+
+<div id="pause" class="screen" hidden>
+  <div class="logo">PAUSED</div>
+  <button id="resume" class="big">RESUME</button>
+  <button id="reset">Reset car</button>
+  <button id="view-button">Change camera</button>
+  <button id="sound">Sound: on</button>
+  <button id="restart">Restart</button>
+  <button id="quit">Menu</button>
+</div>
+
+<div id="loading" class="screen">
+  <div class="logo">APEX<span>RUSH</span></div>
+  <p>Building the coast road…</p>
+  <div class="loader"></div>
+</div>
+
+<div id="nowebgl" class="screen" hidden>
+  <div class="logo">APEX<span>RUSH</span></div>
+  <p>This game needs 3D graphics (WebGL 2), and this browser has it switched off or does not support it.</p>
+  <p>Try the latest Chrome, Edge or Firefox, and turn on hardware acceleration in the browser settings.</p>
+</div>
+
+<div id="lost" class="screen" hidden>
+  <p>The graphics were reset by your device.</p>
+  <button id="reload" class="big">RELOAD</button>
+</div>
+
+<!--SCRIPT-->
+</body>
+</html>
