@@ -136,3 +136,21 @@ test('on a slippery road a car runs wider through a bend', () => {
   // Positive steer turns right, which from heading 0 is toward -x: running wide means getting less far that way.
   assert.ok(wet.x > dry.x + 0.5, `${wet.x} vs ${dry.x}`);
 });
+
+test('steering left and right at speed never pushes the car past top speed', () => {
+  const car = at(83); let peak = 0;
+  for (let i = 0; i < 60 * 30; i++) {
+    stepCar(car, { ...gas, steer: Math.floor(i / 12) % 2 ? 1 : -1 }, 1 / 60, open);
+    peak = Math.max(peak, car.speed);
+  }
+  assert.ok(peak <= 83.5, `peaked at ${(peak * 3.6).toFixed(0)} km/h`);
+});
+
+test('holding a turn at top speed never pushes the car past top speed', () => {
+  const car = at(83); let peak = 0;
+  for (let i = 0; i < 60 * 12; i++) {
+    stepCar(car, { ...gas, steer: 1 }, 1 / 60, open);
+    peak = Math.max(peak, car.speed);
+  }
+  assert.ok(peak <= 83.5, `peaked at ${(peak * 3.6).toFixed(0)} km/h`);
+});

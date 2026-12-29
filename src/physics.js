@@ -55,7 +55,8 @@ function substep(car, input, h, surface) {
   if (Math.abs(car.slip) > 0.65) grip = Math.max(grip, 7);    // never let a drift turn into a spin
   grip *= hold * hold;
   const kept = vl * Math.exp(-grip * h);
-  if (!car.braking) vf += Math.sign(vf) * (Math.abs(vl) - Math.abs(kept)) * 0.5;
+  // Grip turns half of the sideways speed it removes into forward speed, but never past the cap.
+  if (!car.braking) vf = Math.sign(vf) * Math.min(Math.abs(vf) + (Math.abs(vl) - Math.abs(kept)) * 0.5, Math.max(Math.abs(vf), vf >= 0 ? cap : 8));
   vl = kept;
 
   car.vx = fx * vf + rx * vl;
